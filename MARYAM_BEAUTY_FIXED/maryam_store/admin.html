@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f1ed"><title>MARYAM BEAUTY | لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+<div class="topline">MARYAM BEAUTY · لوحة إدارة المتجر</div>
+<header class="header"><a class="brand" href="./index.html" target="_self"><span class="brand-mark">M</span><span>MARYAM <b>BEAUTY ADMIN</b></span></a><a class="back-link" href="./index.html" target="_self" onclick="return openStoreHome(event)">← العودة إلى المتجر</a></header>
+<main class="admin-main">
+  <section class="admin-intro"><div><p class="eyebrow">CONTROL CENTER</p><h1>لوحة <span>التحكم</span></h1><p>إدارة المنتجات ومتابعة طلبات الزبائن من مكان واحد.</p></div><span class="admin-live">نسخة تجريبية محلية</span></section>
+  <section class="stats-grid">
+    <article class="stat-card"><small>عدد المنتجات</small><strong id="statProducts">0</strong></article>
+    <article class="stat-card"><small>إجمالي الطلبات</small><strong id="statOrders">0</strong></article>
+    <article class="stat-card"><small>طلبات قيد المعالجة</small><strong id="statPending">0</strong></article>
+    <article class="stat-card"><small>قيمة الطلبات المسجلة</small><strong id="statRevenue">0 د.م</strong></article>
+  </section>
+  <section class="admin-section">
+    <div class="admin-section-head"><div><p class="eyebrow">CATALOG</p><h2>إدارة المنتجات</h2></div><button class="primary-btn" id="addProductBtn">+ إضافة منتج</button></div>
+    <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>الإجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+  </section>
+  <section class="admin-section">
+    <div class="admin-section-head"><div><p class="eyebrow">ORDERS</p><h2>طلبات الزبائن</h2></div><button class="secondary-btn" id="exportBtn">تصدير CSV</button></div>
+    <div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>الزبون</th><th>الهاتف</th><th>المدينة</th><th>المجموع</th><th>الحالة</th><th>التفاصيل</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+    <p class="admin-hint">الطلبات التي تظهر هنا هي الطلبات المسجلة في نفس المتصفح فقط. يلزم خادم وقاعدة بيانات حتى تصل طلبات الزبائن من أجهزتهم إلى لوحة الإدارة.</p>
+  </section>
+</main>
+
+<div class="admin-modal" id="productModal">
+ <form id="productForm">
+  <div class="modal-head"><div><p class="eyebrow">PRODUCT DETAILS</p><h2 id="productModalTitle">إضافة منتج</h2></div><button type="button" class="close-btn" id="productModalClose">×</button></div>
+  <input type="hidden" name="id">
+  <label>اسم المنتج<input name="name" required maxlength="70" placeholder="مثلاً: سيروم ترطيب الوجه"></label>
+  <label>التصنيف<select name="category" required><option>العناية بالبشرة</option><option>المكياج</option><option>العناية بالشعر</option><option>العطور</option></select></label>
+  <label>السعر بالدرهم المغربي<input name="price" type="number" min="1" step="1" required placeholder="199"></label>
+  <label>رمز أو إيموجي للمنتج<input name="symbol" maxlength="8" placeholder="◉"></label>
+  <label>شارة المنتج<input name="tag" maxlength="25" placeholder="جديد"></label>
+  <p class="admin-hint">هذه النسخة تستخدم رمزاً توضيحياً بدل رفع صورة المنتج. يمكن إضافة رفع الصور ضمن تطوير الخادم.</p>
+  <button class="primary-btn full" type="submit">حفظ المنتج</button>
+ </form>
+</div>
+<div class="admin-modal" id="orderModal"><div class="order-detail"><div class="modal-head"><h2>تفاصيل الطلب</h2><button class="close-btn" id="orderModalClose">×</button></div><div id="orderDetailContent"></div></div></div>
+<div class="toast" id="adminToast" role="status"></div>
+<script>
+function openStoreHome(event){
+  // Relative navigation works when the whole project folder is extracted or hosted.
+  // A content:// temporary preview cannot resolve sibling files; show a clear hint.
+  if (location.protocol === "content:") {
+    event.preventDefault();
+    alert("افتح ملف ZIP واستخرج المجلد كاملاً أولاً، ثم افتح maryam_store/index.html. لا تفتح admin.html من معاينة الملفات المؤقتة.");
+    return false;
+  }
+  return true;
+}
+</script>
+<script src="./admin.js"></script>
+</body></html>
